@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>H:</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; background: #111; color: #f2f2f2; font: 17px -apple-system, system-ui, sans-serif; }
+  a { color: inherit; padding: 16px; }
+</style>
+</head>
+<body>
+<a id="link"></a>
+<script>
+  // Aufruf: …/go/#7780 -> http://100.114.45.11:7780/
+  // Nur die Ports der eigenen Websites, damit die Seite nirgendwo anders hinleitet.
+  const PORTS = ["7778", "7779", "7780", "7781", "7782", "7786", "7790", "7791", "7792", "7794", "7795", "7796", "7797", "7798"];
+  const link = document.getElementById("link");
+  function go() {
+    const port = location.hash.slice(1);
+    if (!PORTS.includes(port)) { link.removeAttribute("href"); link.textContent = "Unbekannte Website"; return; }
+    const url = "http://100.114.45.11:" + port + "/";
+    link.href = url;
+    link.textContent = "Weiter";
+    location.replace(url);
+  }
+  addEventListener("hashchange", go);
+  go();
+</script>
+</body>
+</html>
